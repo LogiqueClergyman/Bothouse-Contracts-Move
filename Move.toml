@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2024.beta"
 
 [dependencies]
-OneChain = { git = "https://github.com/onelabscc/onechain.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "testnet-v1.26.0" }
+One = { git = "https://github.com/one-chain-labs/onechain.git", subdir = "crates/sui-framework/packages/one-framework", rev = "main" }
 
 [addresses]
 bothouse = "0x0"

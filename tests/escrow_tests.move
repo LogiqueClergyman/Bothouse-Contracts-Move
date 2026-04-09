@@ -1,9 +1,9 @@
 /// Unit tests for the BotTheHouse escrow Move module.
 #[test_only]
 module bothouse::escrow_tests {
-    use sui::test_scenario::{Self as ts, Scenario};
-    use sui::coin::{Self};
-    use sui::sui::SUI;
+    use one::test_scenario::{Self as ts, Scenario};
+    use one::coin::{Self};
+    use one::oct::OCT;
     use bothouse::escrow::{Self, Game, GameAdminCap};
 
     // ─── Helpers ──────────────────────────────────────────────────────────────
@@ -45,7 +45,7 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let payment = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let payment = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, payment, ts::ctx(&mut s));
             assert!(escrow::has_deposited(&game, PLAYER1), 0);
             assert!(escrow::game_total_pot(&game) == BUY_IN, 1);
@@ -61,7 +61,7 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let payment = coin::mint_for_testing<SUI>(BUY_IN / 2, ts::ctx(&mut s));
+            let payment = coin::mint_for_testing<OCT>(BUY_IN / 2, ts::ctx(&mut s));
             escrow::deposit(&mut game, payment, ts::ctx(&mut s));
             ts::return_shared(game);
         };
@@ -75,9 +75,9 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let p1 = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p1 = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p1, ts::ctx(&mut s));
-            let p2 = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p2 = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p2, ts::ctx(&mut s));
             ts::return_shared(game);
         };
@@ -92,14 +92,14 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let p = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p, ts::ctx(&mut s));
             ts::return_shared(game);
         };
         ts::next_tx(&mut s, PLAYER2);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let p = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p, ts::ctx(&mut s));
             ts::return_shared(game);
         };
@@ -136,7 +136,7 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let p = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p, ts::ctx(&mut s));
             ts::return_shared(game);
         };
@@ -168,7 +168,7 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let p = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p, ts::ctx(&mut s));
             ts::return_shared(game);
         };
@@ -204,7 +204,7 @@ module bothouse::escrow_tests {
         ts::next_tx(&mut s, PLAYER1);
         {
             let mut game = ts::take_shared<Game>(&s);
-            let p = coin::mint_for_testing<SUI>(BUY_IN, ts::ctx(&mut s));
+            let p = coin::mint_for_testing<OCT>(BUY_IN, ts::ctx(&mut s));
             escrow::deposit(&mut game, p, ts::ctx(&mut s));
             ts::return_shared(game);
         };
